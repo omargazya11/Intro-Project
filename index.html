@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hour Fashion | متجر الأزياء العصري</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #1a1a1a;
+            --secondary-text: #666666;
+            --accent: #d4af37;
+            --accent-hover: #b5952f;
+            --nav-bg: #111111;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #f5f5f5;
+            --secondary-text: #aaaaaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* النافبار */
+        nav {
+            background-color: var(--nav-bg);
+            color: #fff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .theme-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .theme-btn:hover {
+            background: var(--accent);
+            color: #111;
+        }
+
+        .cart-badge {
+            background-color: var(--accent);
+            color: #111;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* البانر الرئيسي (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://unsplash.com') center/cover;
+            height: 65vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 25px;
+            color: #ddd;
+        }
+
+        .hero-btn {
+            background-color: var(--accent);
+            color: #111;
+            text-decoration: none;
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background-color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* قسم المنتجات */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            font-size: 2.2rem;
+            font-weight: 900;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.2);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .card:hover img {
+            transform: scale(1.08);
+        }
+
+        .tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #111;
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .card-body {
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-body h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .card-body p {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .add-btn {
+            background-color: #111;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background-color: var(--accent);
+            color: #111;
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        footer span {
+            color: var(--accent);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- النافبار -->
+    <nav>
+        <div class="logo">HOUR FASHION</div>
+        <div class="nav-controls">
+            <button class="theme-btn" onclick="toggleDarkMode()">🌙 وضع ليلي</button>
+            <div class="cart-badge">🛒 السلة: <span id="count">0</span> | الإجمالي: <span id="total">0</span> ج.م</div>
+        </div>
+    </nav>
+
+    <!-- البانر الرئيسي -->
+    <section class="hero">
+        <h1>ستايلك بيعبر عنك</h1>
+        <p>اكتشف أحدث تشكيلة ملابس كاجوال وكلاسيك بخامات عالمية وتصميمات عصرية تناسب كل أوقاتك.</p>
+        <a href="#shop" class="hero-btn">تسوق التشكيلة الآن</a>
+    </section>
+
+    <!-- المنتجات -->
+    <h2 class="section-title" id="shop">أحدث <span>الموديلات</span></h2>
+    
+    <main class="products-grid">
+        <!-- منتج 1 -->
+        <article class="card">
+            <div class="card-img-wrapper">
+                <span class="tag">الأكثر مبيعاً</span>
+                <img src="https://unsplash.com" alt="جاكيت جلد">
+            </div>
+            <div class="card-body">
+                <div>
+                    <h3>جاكيت جلد كلاسيك</h3>
+                    <p>خامة جلد طبيعي مبطن ومقاوم للبرد بتصميم عصري.</p>
+                </div>
+                <div>
+                    <div class="price">850 ج.م</div>
+                    <button class="add-btn" onclick="addToCart('جاكيت جلد كلاسيك', 850)">أضف إلى السلة +</button>
+                </div>
+            </div>
+        </article>
+
+        <!-- منتج 2 -->
+        <article class="card">
+            <div class="card-img-wrapper">
+                <span class="tag">جديد</span>
+                <img src="https://unsplash.com" alt="تيشرت قطن">
+            </div>
+            <div class="card-body">
+                <div>
+                    <h3>تيشرت قطن أوفر سايز</h3>
+                    <p>قطن مصري 100% مريح جداً للاستخدام اليومي.</p>
+                </div>
+                <div>
+                    <div class="price">320 ج.م</div>
+                    <button class="add-btn" onclick="addToCart('تيشرت قطن أوفر سايز', 320)">أضف إلى السلة +</button>
+                </div>
+            </div>
+        </article>
+
+        <!-- منتج 3 -->
+        <article class="card">
+            <div class="card-img-wrapper">
+                <img src="https://unsplash.com" alt="بنطلون جينز">
+            </div>
+            <div class="card-body">
+                <div>
+                    <h3>بنطلون جينز سليم فيت</h3>
+                    <p>قصة مريحة وخامة مرنة تناسب الخروجات والجامعة.</p>
+                </div>
+                <div>
+                    <div class="price">550 ج.م</div>
+                    <button class="add-btn" onclick="addToCart('بنطلون جينز سليم فيت', 550)">أضف إلى السلة +</button>
+                </div>
+            </div>
+        </article>
+
+        <!-- منتج 4 -->
+        <article class="card">
+            <div class="card-img-wrapper">
+                <span class="tag">خصم 20%</span>
+                <img src="https://unsplash.com" alt="هودي شتوي">
+            </div>
+            <div class="card-body">
+                <div>
+                    <h3>هودي شتوي ميلتون</h3>
+                    <p>تدفئة عالية وتصميم شبابي بألوان ثابتة.</p>
+                </div>
+                <div>
+                    <div class="price">480 ج.م</div>
+                    <button class="add-btn" onclick="addToCart('هودي شتوي ميلتون', 480)">أضف إلى السلة +</button>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>تم التصميم والتطوير بواسطة <span>عمر</span> - مشروع مادة Introduction to CS © 2026</p>
+    </footer>
+
+    <script>
+        let cartCount = 0;
+        let totalPrice = 0;
+
+        function addToCart(name, price) {
+            cartCount++;
+            totalPrice += price;
+            document.getElementById('count').innerText = cartCount;
+            document.getElementById('total').innerText = totalPrice;
+            alert('✅ تم إضافة (' + name + ') للسلة! إجمالي حسابك دلوقتي: ' + totalPrice + ' ج.م');
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.querySelector('.theme-btn');
+            if (document.body.classList.contains('dark-mode')) {
+                btn.innerText = '☀️ وضع نهاري';
+            } else {
+                btn.innerText = '🌙 وضع ليلي';
+            }
+        }
+    </script>
+
+</body>
+</html>
