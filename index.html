@@ -1,175 +1,62 @@
-body {
-        background-color: #f4f6f9;
-        color: #333;
-        line-height: 1.6;
-    }
+an>
+                <span>Ali Fysal</span>
+            </div>
+        </div>
 
-    /* الهيدر */
-    header {
-        background-color: #1e293b;
-        color: #fff;
-        padding: 20px;
-        text-align: center;
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
+        <div class="course-tag">مشروع مادة Introduction to Computer Science © 2026</div>
+    </footer>
 
-    header h1 {
-        font-size: 28px;
-        letter-spacing: 1px;
-        margin-bottom: 10px;
-    }
+    <script>
+        const phone = "201555780573";
+        let cartItems = [];
+        let totalPrice = 0;
 
-    .top-bar {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 15px;
-        flex-wrap: wrap;
-    }
+        function openWhatsApp(text) {
+            const base = "https://whatsapp.com";
+            const url = base + "?phone=" + phone + "&text=" + encodeURIComponent(text);
+            window.open(url, '_blank');
+        }
 
-    .search-box {
-        padding: 10px 15px;
-        width: 280px;
-        border: none;
-        border-radius: 25px;
-        outline: none;
-        font-size: 14px;
-    }
+        function addToCart(name, price) {
+            cartItems.push(name);
+            totalPrice += price;
+            document.getElementById('count').innerText = cartItems.length;
+            document.getElementById('total').innerText = totalPrice;
+            alert('✅ تم إضافة (' + name + ') للسلة!\nاضغط على زرار السلة فوق لإرسال طلبك مباشرة عبر واتساب.');
+        }
 
-    .cart-link {
-        background-color: #10b981;
-        color: white;
-        text-decoration: none;
-        padding: 10px 20px;
-        border-radius: 25px;
-        font-weight: bold;
-        transition: background 0.3s;
-    }
+        function checkoutWhatsApp() {
+            if (cartItems.length === 0) {
+                alert('🛒 السلة فاضية يا فندم! اختار منتج الأول وأضفه للسلة.');
+                return;
+            }
+            const message = "أهلاً A2O Fashion، حابب أطلب المنتجات دي:\n- " + cartItems.join("\n- ") + "\n\nالإجمالي: " + totalPrice + " جنيه مصري";
+            openWhatsApp(message);
+        }
 
-    .cart-link:hover {
-        background-color: #059669;
-    }
+        function searchProducts() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('card');
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+                if (title.includes(input)) {
+                    cards[i].style.display = "flex";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
 
-    /* شبكة المنتجات */
-    .container {
-        max-width: 1100px;
-        margin: 40px auto;
-        padding: 0 20px;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 25px;
-    }
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.querySelector('.theme-btn');
+            if (document.body.classList.contains('dark-mode')) {
+                btn.innerText = '☀️ وضع نهاري';
+            } else {
+                btn.innerText = '🌙 وضع ليلي';
+            }
+        }
+    </script>
 
-    .card {
-        background: #fff;
-        border-radius: 12px;
-        padding: 20px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        text-align: center;
-        transition: transform 0.2s;
-    }
-
-    .card:hover {
-        transform: translateY(-5px);
-    }
-
-    .product-img {
-        width: 100%;
-        height: 200px;
-        background-color: #e2e8f0;
-        border-radius: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 45px;
-        margin-bottom: 15px;
-    }
-
-    .card h3 {
-        font-size: 18px;
-        margin-bottom: 8px;
-        color: #1e293b;
-    }
-
-    .price {
-        font-size: 17px;
-        font-weight: bold;
-        color: #2563eb;
-        margin-bottom: 15px;
-    }
-
-    .order-btn {
-        display: inline-block;
-        background-color: #2563eb;
-        color: white;
-        text-decoration: none;
-        padding: 10px 15px;
-        border-radius: 8px;
-        font-weight: bold;
-        transition: background 0.3s;
-    }
-
-    .order-btn:hover {
-        background-color: #1d4ed8;
-    }
-
-    /* الفوتر */
-    footer {
-        background-color: #1e293b;
-        color: #cbd5e1;
-        text-align: center;
-        padding: 25px 15px;
-        margin-top: 50px;
-    }
-
-    .team {
-        margin-bottom: 10px;
-        font-size: 15px;
-    }
-
-    .team span {
-        color: #fff;
-        font-weight: bold;
-        margin: 0 5px;
-    }
-
-    .course-tag {
-        font-size: 13px;
-        color: #94a3b8;
-    }
-</style>
-
-<header>
-    <h1>A2O Fashion</h1>
-    <div class="top-bar">
-        <input type="text" class="search-box" placeholder="ابحث عن منتج...">
-        <a href="https://wa.me" target="_blank" class="cart-link">🛒 تواصل للطلب عبر واتساب</a>
-    </div>
-</header>
-
-<main class="container">
-    <div class="card">
-        <div class="product-img">👕</div>
-        <h3>تيشيرت قطن أوفر سايز</h3>
-        <p class="price">350 جنيه مصري</p>
-        <a href="https://wa.meً%20A2O%20Fashion،%20حابب%20أطلب%20تيشيرت%20قطن%20أوفر%20سايز" target="_blank" class="order-btn">اطلب الآن عبر واتساب</a>
-    </div>
-
-    <div class="card">
-        <div class="product-img">🧥</div>
-        <h3>هودي شتوي مبطن</h3>
-        <p class="price">550 جنيه مصري</p>
-        <a href="https://wa.meً%20A2O%20Fashion،%20حابب%20أطلب%20هودي%20شتوي%20مبطن" target="_blank" class="order-btn">اطلب الآن عبر واتساب</a>
-    </div>
-
-    <div class="card">
-        <div class="product-img">👖</div>
-        <h3>بنطلون جينز وايد ليج</h3>
-        <p class="price">600 جنيه مصري</p>
-        <a href="https://wa.
+</body>
+</html>
